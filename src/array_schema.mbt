@@ -1,25 +1,14 @@
 ///|
+#derive(Debug, Eq, FromJson(fields(prefix_items(rename="prefixItems"), min_contains(rename="minContains"), max_contains(rename="maxContains"), min_items(rename="minItems"), max_items(rename="maxItems"))))
 pub struct ArraySchema {
   items : JsonSchema?
   prefix_items : Array[JsonSchema]?
   contains : JsonSchema?
-  min_contains : Int?
-  max_contains : Int?
-  min_items : Int?
-  max_items : Int?
-} derive (
-  Debug,
-  Eq,
-  FromJson(
-    fields(
-      prefix_items(rename="prefixItems"),
-      min_contains(rename="minContains"),
-      max_contains(rename="maxContains"),
-      min_items(rename="minItems"),
-      max_items(rename="maxItems"),
-    ),
-  ),
-)
+  min_contains : Int32?
+  max_contains : Int32?
+  min_items : Int32?
+  max_items : Int32?
+}
 
 ///|
 impl Validatable for ArraySchema with fn validate(

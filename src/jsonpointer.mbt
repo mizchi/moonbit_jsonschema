@@ -1,16 +1,17 @@
 ///|
 /// @json.JsonPath-like API
+#derive(Eq, Hash, Debug, FromJson, ToJson)
 pub(all) enum JsonPointer {
   /// ObjectRoot
   Root
   /// Key Access
   Key(JsonPointer, key~ : String)
   /// Index Access
-  Index(JsonPointer, index~ : Int)
-} derive(Eq, Hash, Debug, FromJson, ToJson)
+  Index(JsonPointer, index~ : Int32)
+}
 
 ///|
-pub fn JsonPointer::index(self : JsonPointer, index : Int) -> JsonPointer {
+pub fn JsonPointer::index(self : JsonPointer, index : Int32) -> JsonPointer {
   Index(self, index~)
 }
 
@@ -28,6 +29,9 @@ pub impl Show for JsonPointer with fn output(self, logger) {
       logger..write_object(p)..write_string("/").write_object(index)
   }
 }
+
+///|
+pub extend JsonPointer with Show::{to_string, output}
 
 ///|
 pub fn JsonPointer::access(self : JsonPointer, json : Json) -> Json? {

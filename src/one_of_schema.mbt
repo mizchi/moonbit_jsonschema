@@ -1,10 +1,11 @@
 ///|
 /// OneOf schema
+#derive(Debug, Eq)
 pub struct OneOfSchema {
   schemas : Array[JsonSchema]
   parsed_nullable : JsonSchema?
   parsed_enumerable : Array[Enumerable]?
-} derive(Debug, Eq)
+}
 
 ///|
 impl Validatable for OneOfSchema with fn validate(
@@ -45,6 +46,7 @@ impl Validatable for OneOfSchema with fn validate(
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Enumerable {
   // variant tag
   tag : String
@@ -52,7 +54,7 @@ pub(all) struct Enumerable {
   positionals : Array[JsonSchema]?
   // named parameters
   params : Map[String, JsonSchema]?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Enumerable::new(
@@ -61,7 +63,7 @@ pub fn Enumerable::new(
   // should be Object with properties
   params : Map[String, JsonSchema]?,
 ) -> Enumerable {
-  { tag, positionals, params }
+  { tag, positionals, params, }
 }
 
 ///|
@@ -76,21 +78,21 @@ pub fn Enumerable::parse_enumerable(schema : OneOfSchema) -> Array[Enumerable]? 
       // [{"const": "A"}, { "type": "array", .. }]
       Array(
         {
-          prefix_items: Some([JsonSchema::Const({ value: String(tag_value) })]),
-          ..,
-        }
+          prefix_items: Some([JsonSchema::Const({ value: String(tag_value), })]),
+          ..
+        },
       ) => parsed.push(Enumerable::new(tag_value, None, None))
       // [{"const": "A"}, ..]
       Array(
         {
           prefix_items: Some(
-            [Const({ value: String(tag_value) }), .. child_schemas]
+            [Const({ value: String(tag_value), }), .. child_schemas],
           ),
-          ..,
-        }
+          ..
+        },
       ) => {
         let matched = match child_schemas.to_owned() {
-          [] => { tag: tag_value, positionals: None, params: None }
+          [] => { tag: tag_value, positionals: None, params: None, }
           // [.. positionals, Object(properties=Some(params), ..)] =>
           [.. positionals, Object(v)] =>
             {

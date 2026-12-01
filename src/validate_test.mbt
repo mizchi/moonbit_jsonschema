@@ -25,16 +25,16 @@ fn[T, E] assert_ok(x : Result[T, E]) -> Unit {
 //   fail("Expected Ok, got Err")
 // }
 
-fn JsonSchema::expect_validate_ok(
-  self : JsonSchema,
+fn @jsonschema.JsonSchema::expect_validate_ok(
+  self : @jsonschema.JsonSchema,
   value : Json,
 ) -> Unit raise {
-  let resolver = build_resolver({})
+  let resolver = @jsonschema.build_resolver({})
   let errors = self.validate(
     value,
     resolver~,
-    json_path=JsonPointer::Root,
-    schema_path=JsonPointer::Root,
+    json_path=@jsonschema.JsonPointer::Root,
+    schema_path=@jsonschema.JsonPointer::Root,
   )
   if errors.length() > 0 {
     fail("Expected no validation errors, got \{errors.length()} errors")
@@ -43,16 +43,16 @@ fn JsonSchema::expect_validate_ok(
 }
 
 ///|
-fn JsonSchema::expect_validate_err(
-  self : JsonSchema,
+fn @jsonschema.JsonSchema::expect_validate_err(
+  self : @jsonschema.JsonSchema,
   value : Json,
 ) -> Unit raise {
-  let resolver = build_resolver({})
+  let resolver = @jsonschema.build_resolver({})
   let errors = self.validate(
     value,
     resolver~,
-    json_path=JsonPointer::Root,
-    schema_path=JsonPointer::Root,
+    json_path=@jsonschema.JsonPointer::Root,
+    schema_path=@jsonschema.JsonPointer::Root,
   )
   if errors.length() is 0 {
     fail("Expected validation errors, got none")
@@ -63,7 +63,7 @@ fn JsonSchema::expect_validate_err(
 
 ///|
 test "validate null" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.null()
   schema.expect_validate_err({})
   schema.expect_validate_ok(null)
@@ -71,7 +71,7 @@ test "validate null" {
 
 ///|
 test "validate const" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.const_("constant")
   schema.expect_validate_ok("constant")
   schema.expect_validate_err("not-constant")
@@ -80,7 +80,7 @@ test "validate const" {
 
 ///|
 test "validate const nested" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.const_({ "nested": true })
   schema.expect_validate_ok({ "nested": true })
   schema.expect_validate_err({ "nested": false })
@@ -90,7 +90,7 @@ test "validate const nested" {
 
 ///|
 test "validate any" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.any()
   schema.expect_validate_ok("string")
   schema.expect_validate_ok(1)
@@ -100,7 +100,7 @@ test "validate any" {
 
 ///|
 test "validate string with enum" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.string(enum_=["a", "b"])
   schema.expect_validate_ok("a")
   schema.expect_validate_ok("b")
@@ -110,7 +110,7 @@ test "validate string with enum" {
 
 ///|
 test "validate string type with minLength and maxLength" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.string(minLength=3, maxLength=5)
   schema.expect_validate_ok("abc")
   schema.expect_validate_ok("abcd")
@@ -123,7 +123,7 @@ test "validate string type with minLength and maxLength" {
 
 ///|
 test "validate enum" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.enum_(["red", "green", "blue"])
   schema.expect_validate_ok("red")
   schema.expect_validate_ok("green")
@@ -133,7 +133,7 @@ test "validate enum" {
 
 ///|
 test "validate number" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.number(minimum=0.0, maximum=100.0)
   schema.expect_validate_ok(0)
   schema.expect_validate_ok(0.1)
@@ -145,7 +145,7 @@ test "validate number" {
 
 ///|
 test "validate number with constraints" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.number(minimum=0.0, maximum=100.0)
   schema.expect_validate_ok(0)
   schema.expect_validate_ok(0.1)
@@ -158,7 +158,7 @@ test "validate number with constraints" {
 
 ///|
 test "validate number with exclusiveMinimum and exclusiveMaximum" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.number(exclusive_minimum=0.0, exclusive_maximum=10.0)
   schema.expect_validate_err(0.0)
   schema.expect_validate_ok(0.1)
@@ -169,7 +169,7 @@ test "validate number with exclusiveMinimum and exclusiveMaximum" {
 
 ///|
 test "validate integer" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.integer()
   schema.expect_validate_ok(-10)
   schema.expect_validate_ok(0)
@@ -179,7 +179,7 @@ test "validate integer" {
 
 ///|
 test "validate integer with constraints" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.integer(minimum=0, maximum=10)
   schema.expect_validate_ok(0)
   schema.expect_validate_ok(5)
@@ -193,7 +193,7 @@ test "validate integer with constraints" {
 
 ///|
 test "validate integer with exclusiveMinimum and exclusiveMaximum" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.integer(exclusive_minimum=0, exclusive_maximum=10)
   schema.expect_validate_err(0)
   schema.expect_validate_ok(1)
@@ -203,7 +203,7 @@ test "validate integer with exclusiveMinimum and exclusiveMaximum" {
 
 ///|
 test "validate object" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.object(properties={ "name": b.string() }, required=["name"])
   schema.expect_validate_ok({ "name": "John" })
   schema.expect_validate_err({ "name": 0 })
@@ -216,7 +216,7 @@ test "validate object" {
 
 ///|
 test "validate object with additionalProperties" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.object(properties={ "name": b.string() }, required=["name"])
   schema.expect_validate_err({ "name": "John", "notAllowd": true })
   let schema2 = b.object(
@@ -231,7 +231,7 @@ test "validate object with additionalProperties" {
 
 ///|
 test "validate array" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.array(
     items=b.object(properties={ "id": b.integer() }, required=["id"]),
   )
@@ -245,7 +245,7 @@ test "validate array" {
 
 ///|
 test "validate array with constraints" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.array(items=b.integer(), min_items=1, max_items=3)
   schema.expect_validate_err([])
   schema.expect_validate_ok([1])
@@ -257,7 +257,7 @@ test "validate array with constraints" {
 
 ///|
 test "validate array with prefixItems" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.array(prefix_items=[b.const_("t"), b.integer()])
   schema.expect_validate_err([])
   schema.expect_validate_ok(["t", 1])
@@ -267,7 +267,7 @@ test "validate array with prefixItems" {
 
 ///|
 test "validate oneOf" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.one_of([b.string()])
   schema.expect_validate_ok("hello")
   schema.expect_validate_err(1)
@@ -279,7 +279,7 @@ test "validate oneOf" {
 
 ///|
 test "validate allOf" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.all_of([b.string()])
   schema.expect_validate_err(1)
   schema.expect_validate_ok("hello")
@@ -297,7 +297,7 @@ test "validate allOf" {
 
 ///|
 test "validate anyOf" {
-  let b = Builder::new()
+  let b = @jsonschema.Builder::new()
   let schema = b.any_of([b.string()])
   schema.expect_validate_err(1)
   schema.expect_validate_ok("hello")
@@ -318,7 +318,7 @@ test "validate $ref" {
     "definitions": { "PositiveInteger": { "type": "integer", "minimum": 0 } },
     "$ref": "#/definitions/PositiveInteger",
   }
-  let validator = build_validator(raw_schema)
+  let validator = @jsonschema.build_validator(raw_schema)
   validator.validate(5) |> assert_ok
   validator.validate("err").unwrap_err()
   |> debug_inspect(
@@ -349,7 +349,7 @@ test "validate $ref in array" {
     "type": "array",
     "items": { "$ref": "#/definitions/Point" },
   }
-  let validator = build_validator(raw_schema)
+  let validator = @jsonschema.build_validator(raw_schema)
   validator.validate([{ "x": 1, "y": 2 }]) |> assert_ok
   validator.validate([{ "x": "err", "y": 2 }]).unwrap_err()
   |> debug_inspect(
@@ -387,7 +387,7 @@ test "validate $ref in object" {
       "p2": { "$ref": "#/definitions/Point" },
     },
   }
-  let validator = build_validator(raw_schema)
+  let validator = @jsonschema.build_validator(raw_schema)
   validator
   .validate({ "p1": { "x": 1, "y": 2 }, "p2": { "x": 3, "y": 4 } })
   .unwrap()
@@ -458,7 +458,7 @@ test "validate by schema builder with custome resolver" {
       "p2": { "$ref": "#/definitions/Point" },
     },
   }
-  let validator = build_validator(raw)
+  let validator = @jsonschema.build_validator(raw)
   validator.validate({ "p1": { "x": 1, "y": 2 }, "p2": { "x": 3, "y": 4 } })
   |> assert_ok
   validator

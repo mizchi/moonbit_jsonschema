@@ -1,7 +1,8 @@
 ///|
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct ConstSchema {
   value : Json
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 impl Validatable for ConstSchema with fn validate(
@@ -28,9 +29,10 @@ impl Validatable for ConstSchema with fn validate(
 }
 
 ///|
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct EnumSchema {
   values : Array[Json]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 impl Validatable for EnumSchema with fn validate(

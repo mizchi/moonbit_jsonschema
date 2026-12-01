@@ -8,7 +8,7 @@ fn render_enumerable(
   resolver~ : @jsonschema.Resolver,
   pointer~ : JsonPointer,
 ) -> String {
-  let logger = StringBuilder::new()
+  let logger = StringBuilder::StringBuilder()
   logger..write_string(prefix).write_string("enum \{enum_name} {")
   for subschema in enumerable {
     // Tag

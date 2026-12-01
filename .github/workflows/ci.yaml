@@ -65,3 +65,10 @@ jobs:
         run: just target=${{ matrix.target }} check
       - name: Moon test
         run: just target=${{ matrix.target }} test
+      - name: Build and run the example CLI
+        if: matrix.os == 'ubuntu-latest' && matrix.target == 'native'
+        working-directory: examples
+        run: |
+          moon check --target native --deny-warn
+          moon build --target native --release
+          moon run . --target native -- schema1.json | grep -F 'Value is not a string'

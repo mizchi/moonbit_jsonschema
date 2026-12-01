@@ -10,7 +10,7 @@ pub fn build_validator(raw : Json) -> Validator raise {
     err => raise ParseError::JsonDecodeError(err)
   }
   let resolver = Resolver::new(raw)
-  Validator::{ schema, resolver }
+  Validator::{ schema, resolver, }
 }
 
 ///|

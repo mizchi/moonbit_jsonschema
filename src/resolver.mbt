@@ -56,11 +56,11 @@ pub fn collect_refs(json : Json) -> Set[String] {
     Object(obj) =>
       for key, value in obj {
         if key == "$ref" && value is String(s) {
-          set.add(s)
+          set.insert(s)
         } else {
           let newset = collect_refs(value)
           for s in newset {
-            set.add(s)
+            set.insert(s)
           }
         }
       }
@@ -68,7 +68,7 @@ pub fn collect_refs(json : Json) -> Set[String] {
       for item in arr {
         let newset = collect_refs(item)
         for s in newset {
-          set.add(s)
+          set.insert(s)
         }
       }
     _ => ()

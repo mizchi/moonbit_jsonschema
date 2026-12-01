@@ -1,7 +1,8 @@
 ///|
+#derive(Debug, Eq)
 pub struct AllOfSchema {
   schemas : Array[JsonSchema]
-} derive(Debug, Eq)
+}
 
 ///|
 impl Validatable for AllOfSchema with fn validate(

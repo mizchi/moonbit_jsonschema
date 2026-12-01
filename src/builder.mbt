@@ -14,22 +14,23 @@
 /// )
 /// let _result = schema.validate({ "name": "Alice", "age": 30.0 }).unwrap()
 /// ```
-pub struct Builder {} derive(Debug, Eq)
+#derive(Debug, Eq)
+pub struct Builder {}
 
 ///|
 pub fn Builder::new() -> Builder {
-  Builder::{  }
+  Builder::{ }
 }
 
 ///|
 /// { "type": "string" }
 pub fn Builder::string(
   _self : Builder,
-  minLength? : Int,
-  maxLength? : Int,
+  minLength? : Int32,
+  maxLength? : Int32,
   enum_? : Array[String],
 ) -> JsonSchema {
-  JsonSchema::String({ min_length: minLength, max_length: maxLength, enum_ })
+  JsonSchema::String({ min_length: minLength, max_length: maxLength, enum_, })
 }
 
 ///|
@@ -41,7 +42,7 @@ pub fn Builder::number(
   exclusive_minimum? : Double,
   exclusive_maximum? : Double,
 ) -> JsonSchema {
-  JsonSchema::Number({ minimum, maximum, exclusive_minimum, exclusive_maximum },
+  JsonSchema::Number({ minimum, maximum, exclusive_minimum, exclusive_maximum, },
     // multipleOf,
   )
 }
@@ -50,12 +51,17 @@ pub fn Builder::number(
 /// { "type": "integer" }
 pub fn Builder::integer(
   _self : Builder,
-  minimum? : Int,
-  maximum? : Int,
-  exclusive_minimum? : Int,
-  exclusive_maximum? : Int,
+  minimum? : Int32,
+  maximum? : Int32,
+  exclusive_minimum? : Int32,
+  exclusive_maximum? : Int32,
 ) -> JsonSchema {
-  JsonSchema::Integer({ minimum, maximum, exclusive_minimum, exclusive_maximum })
+  JsonSchema::Integer({
+    minimum,
+    maximum,
+    exclusive_minimum,
+    exclusive_maximum,
+  })
 }
 
 ///|
@@ -65,10 +71,10 @@ pub fn Builder::array(
   items? : JsonSchema,
   prefix_items? : Array[JsonSchema],
   contains? : JsonSchema,
-  min_contains? : Int,
-  max_contains? : Int,
-  min_items? : Int,
-  max_items? : Int,
+  min_contains? : Int32,
+  max_contains? : Int32,
+  min_items? : Int32,
+  max_items? : Int32,
 ) -> JsonSchema {
   JsonSchema::Array({
     items,
@@ -84,19 +90,19 @@ pub fn Builder::array(
 ///|
 /// { "type": "null" }
 pub fn Builder::null(_self : Builder) -> JsonSchema {
-  Null(NullSchema::{  })
+  Null(NullSchema::{ })
 }
 
 ///|
 /// { "type": "boolean" }
 pub fn Builder::boolean(_self : Builder) -> JsonSchema {
-  Boolean(BooleanSchema::{  })
+  Boolean(BooleanSchema::{ })
 }
 
 ///|
 /// { "type": "any" }
 pub fn Builder::any(_self : Builder) -> JsonSchema {
-  Any(AnySchema::{  })
+  Any(AnySchema::{ })
 }
 
 ///|
@@ -113,7 +119,7 @@ pub fn Builder::object(
   // minProperties? : Int,
   // maxProperties? : Int,
   // over
-  required_all? : Bool = false,
+  required_all~ : Bool = false,
 ) -> JsonSchema {
   JsonSchema::Object(ObjectSchema::{
       // description,
@@ -152,7 +158,7 @@ pub fn Builder::one_of(
   _self : Builder,
   schemas : Array[JsonSchema],
 ) -> JsonSchema {
-  JsonSchema::OneOf({ schemas, parsed_enumerable: None, parsed_nullable: None })
+  JsonSchema::OneOf({ schemas, parsed_enumerable: None, parsed_nullable: None, })
 }
 
 ///|
@@ -167,7 +173,7 @@ pub fn Builder::enumerable_one_of(
   if params is Some(params) {
     JsonSchema::OneOf({
       schemas: [
-        self.const_(tag.to_json()),
+        self.const_(ToJson::to_json(tag)),
         self.array(prefix_items=schemas),
         params,
       ],
@@ -176,7 +182,10 @@ pub fn Builder::enumerable_one_of(
     })
   } else {
     JsonSchema::OneOf({
-      schemas: [self.const_(tag.to_json()), self.array(prefix_items=schemas)],
+      schemas: [
+        self.const_(ToJson::to_json(tag)),
+        self.array(prefix_items=schemas),
+      ],
       parsed_enumerable: None,
       parsed_nullable: None,
     })
@@ -209,7 +218,7 @@ pub fn Builder::ref_from_string(
 ) -> JsonSchema {
   // TODO: validate pointer
   let p = JsonPointer::from_string(pointer).unwrap()
-  JsonSchema::Ref({ pointer: p })
+  JsonSchema::Ref({ pointer: p, })
 }
 
 ///|

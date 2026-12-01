@@ -13,6 +13,7 @@ pub trait Validatable {
 
 ///|
 /// JsonSchema
+#derive(Debug, Eq)
 pub enum JsonSchema {
   Any(AnySchema)
   Null(NullSchema)
@@ -30,7 +31,13 @@ pub enum JsonSchema {
   Const(ConstSchema)
   // Not(JsonSchema)
   // If(Schema, Schema?, Schema?) // if, then, else
-} derive(Debug, Eq)
+}
+
+///|
+pub extend JsonSchema with Validatable::{validate}
+
+///|
+pub extend JsonSchema with @json.FromJson::{from_json}
 
 ///|
 pub impl Validatable for JsonSchema with fn validate(
@@ -72,24 +79,24 @@ pub impl @json.FromJson for JsonSchema with fn from_json(
   }
   match obj {
     { "type": "any", .. } =>
-      AnySchema::from_json(json, json_path) |> JsonSchema::Any
+      @json.from_json(json, path=json_path) |> JsonSchema::Any
     { "const": value, .. } => Const({ value, })
     { "$ref": String(refstr), .. } => {
       let pointer = JsonPointer::from_string(refstr).unwrap()
       JsonSchema::Ref(RefSchema::{ pointer, })
     }
     { "type": "object", .. } =>
-      ObjectSchema::from_json(json, json_path) |> JsonSchema::Object
+      @json.from_json(json, path=json_path) |> JsonSchema::Object
     { "type": "array", .. } =>
-      ArraySchema::from_json(json, json_path) |> JsonSchema::Array
-    { "type": "null", .. } => JsonSchema::Null(NullSchema::{  })
-    { "type": "boolean", .. } => JsonSchema::Boolean(BooleanSchema::{  })
+      @json.from_json(json, path=json_path) |> JsonSchema::Array
+    { "type": "null", .. } => JsonSchema::Null(NullSchema::{ })
+    { "type": "boolean", .. } => JsonSchema::Boolean(BooleanSchema::{ })
     { "type": "string", .. } =>
-      StringSchema::from_json(json, json_path) |> JsonSchema::String
+      @json.from_json(json, path=json_path) |> JsonSchema::String
     { "type": "number", .. } =>
-      NumberSchema::from_json(json, json_path) |> JsonSchema::Number
+      @json.from_json(json, path=json_path) |> JsonSchema::Number
     { "type": "integer", .. } =>
-      IntegerSchema::from_json(json, json_path) |> JsonSchema::Integer
+      @json.from_json(json, path=json_path) |> JsonSchema::Integer
     { "anyOf": Array(schemas), .. } =>
       JsonSchema::AnyOf({
         schemas: schemas.map(s => {
@@ -112,14 +119,15 @@ pub impl @json.FromJson for JsonSchema with fn from_json(
       })
     //   JsonSchema::Not(@json.from_json(schema, path=json_path.add_key("not")))
     { "enum": Array(values), .. } => JsonSchema::Enum(EnumSchema::{ values, })
-    _ => JsonSchema::Any(AnySchema::{  })
+    _ => JsonSchema::Any(AnySchema::{ })
   }
 }
 
 ///| Primitive types
 
 ///|
-pub struct AnySchema {} derive(Debug, Eq, FromJson, ToJson)
+#derive(Debug, Eq, FromJson, ToJson)
+pub struct AnySchema {}
 
 ///|
 impl Validatable for AnySchema with fn validate(
@@ -134,7 +142,8 @@ impl Validatable for AnySchema with fn validate(
 }
 
 ///|
-pub struct NullSchema {} derive(Debug, Eq, FromJson, ToJson)
+#derive(Debug, Eq, FromJson, ToJson)
+pub struct NullSchema {}
 
 ///|
 impl Validatable for NullSchema with fn validate(
@@ -154,7 +163,8 @@ impl Validatable for NullSchema with fn validate(
 }
 
 ///|
-pub struct BooleanSchema {} derive(Debug, Eq, FromJson, ToJson)
+#derive(Debug, Eq, FromJson, ToJson)
+pub struct BooleanSchema {}
 
 ///|
 impl Validatable for BooleanSchema with fn validate(

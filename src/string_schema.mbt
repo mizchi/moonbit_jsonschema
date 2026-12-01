@@ -1,26 +1,10 @@
 ///|
+#derive(Debug, Eq, FromJson(fields(min_length(rename="minLength"), max_length(rename="maxLength"), enum_(rename="enum"))), ToJson(fields(min_length(rename="minLength"), max_length(rename="maxLength"), enum_(rename="enum"))))
 pub struct StringSchema {
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
   enum_ : Array[String]?
-} derive (
-  Debug,
-  Eq,
-  FromJson(
-    fields(
-      min_length(rename="minLength"),
-      max_length(rename="maxLength"),
-      enum_(rename="enum"),
-    ),
-  ),
-  ToJson(
-    fields(
-      min_length(rename="minLength"),
-      max_length(rename="maxLength"),
-      enum_(rename="enum"),
-    ),
-  ),
-)
+}
 
 ///|
 impl Validatable for StringSchema with fn validate(
@@ -43,7 +27,7 @@ impl Validatable for StringSchema with fn validate(
   if self.min_length is Some(min) && len < min {
     errors.push(
       ValidationError::new(
-        input.to_json(),
+        ToJson::to_json(input),
         json_path,
         schema_path.key("minLength"),
         "String length \{len} is less than minimum \{min}",
@@ -53,7 +37,7 @@ impl Validatable for StringSchema with fn validate(
   if self.max_length is Some(max) && len > max {
     return [
       ValidationError::new(
-        input.to_json(),
+        ToJson::to_json(input),
         json_path,
         schema_path.key("maxLength"),
         "String length \{len} is greater than maximum \{max}",
@@ -63,7 +47,7 @@ impl Validatable for StringSchema with fn validate(
   if self.enum_ is Some(enum_values) && !enum_values.contains(input) {
     return [
       ValidationError::new(
-        input.to_json(),
+        ToJson::to_json(input),
         json_path,
         schema_path.key("enum"),
         "\{@debug.to_string(input)} is not in \{@debug.to_string(enum_values)}",

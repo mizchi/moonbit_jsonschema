@@ -2,12 +2,12 @@
 /// experimental TypeScript code generator from JSON Schema
 fn generate_typescript(
   schema : JsonSchema,
-  root_name? : String = "Root",
-  depth? : Int = 0,
+  root_name~ : String = "Root",
+  depth~ : Int32 = 0,
 ) -> String {
   match schema {
     JsonSchema::Object(constraints) => {
-      let logger = StringBuilder::new()
+      let logger = StringBuilder::StringBuilder()
       let prefix = "  ".repeat(depth)
       let is_root = depth == 0
 
