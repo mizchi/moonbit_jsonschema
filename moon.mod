@@ -1,10 +1,10 @@
 name = "mizchi/jsonschema"
 
-version = "0.8.1"
+version = "0.8.2"
 
 readme = "README.md"
 
-repository = "https://github.com/mizchi/moonbit-jsonschema"
+repository = "https://github.com/mizchi/moonbit_jsonschema"
 
 license = "MIT"
 
