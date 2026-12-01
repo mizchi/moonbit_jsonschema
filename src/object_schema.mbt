@@ -1,19 +1,10 @@
 ///|
+#derive(Debug, Eq, FromJson(fields(additional_properties(rename="additionalProperties"), pattern_properties(rename="patternProperties"), property_names(rename="propertyNames"))))
 pub struct ObjectSchema {
   properties : Map[String, JsonSchema]?
   required : Array[String]?
   additional_properties : JsonSchema?
-} derive (
-  Debug,
-  Eq,
-  FromJson(
-    fields(
-      additional_properties(rename="additionalProperties"),
-      pattern_properties(rename="patternProperties"),
-      property_names(rename="propertyNames"),
-    ),
-  ),
-)
+}
 
 ///|
 impl Validatable for ObjectSchema with fn validate(

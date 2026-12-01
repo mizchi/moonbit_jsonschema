@@ -1,28 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson(fields(exclusive_minimum(rename="exclusiveMinimum"), exclusive_maximum(rename="exclusiveMaximum"), multiple_of(rename="multipleOf"))), FromJson(fields(exclusive_minimum(rename="exclusiveMinimum"), exclusive_maximum(rename="exclusiveMaximum"), multiple_of(rename="multipleOf"))))
 pub struct NumberSchema {
   minimum : Double?
   maximum : Double?
   exclusive_minimum : Double?
   exclusive_maximum : Double?
   // multipleOf : Double?
-} derive (
-  Debug,
-  Eq,
-  ToJson(
-    fields(
-      exclusive_minimum(rename="exclusiveMinimum"),
-      exclusive_maximum(rename="exclusiveMaximum"),
-      multiple_of(rename="multipleOf"),
-    ),
-  ),
-  FromJson(
-    fields(
-      exclusive_minimum(rename="exclusiveMinimum"),
-      exclusive_maximum(rename="exclusiveMaximum"),
-      multiple_of(rename="multipleOf"),
-    ),
-  ),
-)
+}
 
 ///|
 impl Validatable for NumberSchema with fn validate(
@@ -40,7 +24,7 @@ impl Validatable for NumberSchema with fn validate(
       ),
     ]
   }
-  let { minimum, maximum, exclusive_minimum, exclusive_maximum } = self
+  let { minimum, maximum, exclusive_minimum, exclusive_maximum, } = self
   let errors : Array[ValidationError] = []
   if minimum is Some(min) && input < min {
     errors.push(

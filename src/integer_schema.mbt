@@ -1,28 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson(fields(exclusive_minimum(rename="exclusiveMinimum"), exclusive_maximum(rename="exclusiveMaximum"), multiple_of(rename="multipleOf"))), FromJson(fields(exclusive_minimum(rename="exclusiveMinimum"), exclusive_maximum(rename="exclusiveMaximum"), multiple_of(rename="multipleOf"))))
 struct IntegerSchema {
-  minimum : Int?
-  maximum : Int?
-  exclusive_minimum : Int?
-  exclusive_maximum : Int?
+  minimum : Int32?
+  maximum : Int32?
+  exclusive_minimum : Int32?
+  exclusive_maximum : Int32?
   // multipleOf : Double?
-} derive (
-  Debug,
-  Eq,
-  ToJson(
-    fields(
-      exclusive_minimum(rename="exclusiveMinimum"),
-      exclusive_maximum(rename="exclusiveMaximum"),
-      multiple_of(rename="multipleOf"),
-    ),
-  ),
-  FromJson(
-    fields(
-      exclusive_minimum(rename="exclusiveMinimum"),
-      exclusive_maximum(rename="exclusiveMaximum"),
-      multiple_of(rename="multipleOf"),
-    ),
-  ),
-)
+}
 
 ///|
 impl Validatable for IntegerSchema with fn validate(
@@ -40,9 +24,9 @@ impl Validatable for IntegerSchema with fn validate(
       ),
     ]
   }
-  let { minimum, maximum, exclusive_minimum, exclusive_maximum } = self
+  let { minimum, maximum, exclusive_minimum, exclusive_maximum, } = self
   let errors : Array[ValidationError] = []
-  let input : Int = input.to_int()
+  let input : Int32 = input.to_int()
   if minimum is Some(min) && input < min {
     errors.push(
       ValidationError::new(

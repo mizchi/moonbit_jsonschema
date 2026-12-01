@@ -7,13 +7,14 @@ pub suberror ParseError {
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct ValidationError {
   input : Json
   json_path : JsonPointer
   schema_path : JsonPointer
   message : String
   children : Array[ValidationError]?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ValidationError::new(
@@ -23,5 +24,5 @@ pub fn ValidationError::new(
   message : String,
   children? : Array[ValidationError],
 ) -> ValidationError {
-  ValidationError::{ input, json_path, schema_path, message, children }
+  ValidationError::{ input, json_path, schema_path, message, children, }
 }

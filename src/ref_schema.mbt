@@ -1,7 +1,8 @@
 ///|
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct RefSchema {
   pointer : JsonPointer
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 impl Validatable for RefSchema with fn validate(

@@ -3,10 +3,11 @@ package "mizchi/jsonschema/codegen"
 
 import {
   "mizchi/jsonschema",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn generate(Json, Array[@jsonschema.JsonPointer], root_name? : String, include_refs? : Bool, prefix? : String) -> Result[String, String] raise
+pub fn generate(@json.Json, Array[@jsonschema.JsonPointer], root_name? : String, include_refs? : Bool, prefix? : String) -> Result[String, String] raise
 
 // Errors
 
